@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>澜穹 Thalassa · 30 秒演示脚本</title>
+<style>
+body{margin:0;background:#08111f;color:#e8f0f8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:32px 22px 60px}
+a{color:#3fa9f5}
+h1{font-size:32px;margin:18px 0 6px;letter-spacing:-.5px}
+.lead{color:#8ea9c4;margin:0 0 24px}
+.card{background:#101f33;border:1px solid #1e3550;border-radius:18px;padding:20px 22px;margin:14px 0}
+.t{font-family:ui-monospace,Consolas,monospace;color:#3fa9f5;font-size:13px;letter-spacing:1px}
+h2{font-size:20px;margin:6px 0 8px}
+.muted{color:#8ea9c4}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{border:1px solid #1e3550;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#0d1a2b;color:#bcd4ea}
+code{background:#0a1626;border:1px solid #1e3550;border-radius:6px;padding:1px 6px;font-size:13px}
+.tip{border-left:3px solid #6fe3c1;padding:10px 14px;background:#0d1a2b;border-radius:8px;margin:14px 0;color:#bcd4ea;font-size:14px}
+.warn{border-left-color:#ffb86b}
+ul{padding-left:22px}
+li{margin:5px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="index.html">← 返回澜穹</a>
+<h1>30 秒演示脚本</h1>
+<p class="lead">目标：让一个完全不懂 AI 的人，在 30 秒内看到“它真的在操作我的手机”，并且明白边界。发布渠道：小红书 / 抖音 / B站 / 酷安。</p>
+
+<div class="card">
+<div class="t">拍摄前准备</div>
+<ul>
+<li>手机：OPPO / ColorOS 真机，1080×2374；打开澜穹，提前把模型 Key 配好、无障碍授权好。</li>
+<li>打开：先做好一条结果卡（<code>Open Settings Battery</code>、<code>open bluetooth</code>），录屏时重跑一条新的。</li>
+<li>清掉聊天里含 API Key 的旧消息；通知栏开启勿扰，关闭微信弹窗。</li>
+<li>录屏：手机自带录屏，1080p / 30fps；不开麦克风，后期配音或字幕。</li>
+<li>剪辑：竖屏 9:16；每段只留关键 4–8 秒，不要放等待加载。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="t">00–06s · 钩子</div>
+<h2>“说一句话，它真的开始点我的手机。”</h2>
+<p><b>画面</b>：手机主屏 → 打开澜穹（直接进对话页，无欢迎页）。输入：<code>Open Settings Battery</code>，点发送。</p>
+<p><b>字幕</b>：不用装一堆 App，说一句就行。</p>
+<p><b>口播</b>：“这是我自己做的安卓 AI 助手，澜穹。我说一句‘打开设置里的电池’，它真的自己去点。”</p>
+</div>
+
+<div class="card">
+<div class="t">06–15s · 速度</div>
+<h2>“2 秒进电池页，0 token。”</h2>
+<p><b>画面</b>：抬起 App → 任务页 → 结果卡：<code>已打开 设置 → 电池</code>、<code>快速通道 2348ms（没有调用模型）</code>、<code>0 张截图 · 0 token</code>。再点一次「重试」，展示 <code>~1s</code> 秒开（坐标缓存）。</p>
+<p><b>字幕</b>：常用指令 0 token，最快 1 秒。</p>
+</div>
+
+<div class="card">
+<div class="t">15–23s · 看屏 + 成品</div>
+<h2>“文本模型也能看屏；一句话变 PPT 和视频。”</h2>
+<p><b>画面 A</b>：输入 <code>回到桌面，看看我屏幕上有哪些应用</code> → 结果卡里出现对桌面图标/状态栏的描述；用量 <code>1 张截图 · qwen3.8-flash</code>。</p>
+<p><b>画面 B</b>：切「屏下 · 工作台」，输入 <code>用 make_video 生成 3 页 MP4 并配一份 PPTX</code> → 结果卡 <code>demo.mp4（3 页，92KB）/ demo.pptx（3 页，8KB）· 3 步 · 7 秒</code>。</p>
+<p><b>字幕</b>：同一款应用，还能本地生成 PPT、Excel、PDF、海报、MP4。</p>
+</div>
+
+<div class="card">
+<div class="t">23–30s · 边界</div>
+<h2>“能做的很多，不能做的也说清楚。”</h2>
+<p><b>画面</b>：设置页隐私说明 / 插件页；快速闪过：支付/银行整屏屏蔽、微信/QQ 只起草不发送、API Key 只存在本机、插件槽。</p>
+<p><b>字幕</b>：Key 你自己的；数据在你手机；不碰支付、不自动发消息。</p>
+<p><b>口播</b>：“它不内置 Key，也不上传到我的服务器；支付、银行整屏屏蔽，微信只帮你起草不替你点发送。”</p>
+</div>
+
+<div class="card">
+<div class="t">发布文案（直接可用）</div>
+<p><b>标题</b>：我做了一个能真正操作安卓手机的 AI 助手「澜穹」</p>
+<p><b>正文</b>：</p>
+<p>不是只会聊天的 AI：<br>
+· 说“打开设置里的电池”，2 秒进页面，0 token<br>
+· 纯文本模型也能“看屏”：截图先转文字<br>
+· 还能本地生成 PPTX / XLSX / PDF / 海报 / MP4<br>
+· 自带模型 Key，数据留本机，不碰支付<br>
+安装包（Android 8.0+，53.59MB）：[落地页链接]<br>
+源码不开源，安装包免费测试；反馈问题在 GitHub Issues。<br>
+#AI助手 #安卓 #效率工具 #独立开发</p>
+</div>
+
+<div class="card">
+<div class="t">可选 · 10 秒竖版（抖音/小红书）</div>
+<p>0–3s：<code>Open Settings Battery</code> → 结果卡；<br>3–7s：屏幕描述任务（1 张截图）；<br>7–10s：<code>make_video</code> → <code>demo.mp4 92KB</code>；字幕：下载看完整版。</p>
+</div>
+
+<div class="tip">注：演示里出现的“任务”都是用户主动发起的单条指令；不要拍自动加群、自动发消息、支付等画面——产品本身不做这些。</div>
+<div class="tip warn">如果你录了视频发出去，记得在评论区提醒：<b>需要自备模型 API Key</b>，普通用户可能卡在这一步；这是目前最大的转化门槛。</div>
+
+<p class="muted" style="margin-top:26px">回到 <a href="index.html">澜穹落地页</a> · <a href="https://github.com/fubaobei73-tech/thalassa">GitHub</a></p>
+</div>
+</body>
+</html>
