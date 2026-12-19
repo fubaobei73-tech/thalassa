@@ -8,8 +8,8 @@ Android 上的 AI 手机助手：用一句自然语言，让 AI 看屏幕、点�
 
 因为当前网络上传 56MB 单文件受限，APK 以 **6 个分片**放在 [Releases](../../releases/latest)：
 
-1. 下载 `part01` ~ `part06`、`合并并安装.bat`、`SHA256SUMS.txt` 到同一文件夹；
-2. Windows 双击 **`合并并安装.bat`** → 自动合并成 `thalassa-v0.20.2-release.apk` 并校验；
+1. 下载 `part01` ~ `part06`、`merge-and-install.bat`、`SHA256SUMS.txt` 到同一文件夹；
+2. Windows 双击 **`merge-and-install.bat`** → 自动合并成 `thalassa-v0.20.2-release.apk` 并校验；
 3. 核对 SHA-256：`980dbfd13b1d2d25d873a4d4e205d9ba655d35bf0c19985cb9ae0170110753d8`
 4. 传到手机安装（Android 8.0+ / arm64-v8a，53.59MB）。
 
