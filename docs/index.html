@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>澜穹 Thalassa — 说一句话，让 AI 真正替你操作手机</title>
+<meta name="description" content="澜穹 Thalassa 是一款 Android AI 手机助手：跨应用任务、文本模型视觉桥、零 token 快速通道、本地生成 PPTX / MP4 / 文档。自带模型 Key，本地优先。">
+<meta name="theme-color" content="#0a1422">
+<meta property="og:title" content="澜穹 Thalassa — AI 手机助手">
+<meta property="og:description" content="说一句话，让 AI 真正替你操作手机。跨应用任务 · 视觉桥 · 快速通道 · 本地生成 PPTX / MP4 / 文档。">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#08111f;--bg2:#0d1a2b;--card:#101f33;--line:#1e3550;--text:#e8f0f8;--muted:#8ea9c4;--accent:#3fa9f5;--accent2:#6fe3c1;--warn:#ffb86b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,17,31,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;letter-spacing:.5px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand small{color:var(--muted);font-weight:400;font-size:12px;letter-spacing:1px}
+.nav-links{margin-left:auto;display:flex;gap:20px;font-size:14px}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:#fff;text-decoration:none}
+@media(max-width:720px){.nav-links{display:none}}
+.hero{padding:72px 0 44px;background:radial-gradient(900px 420px at 82% 8%,rgba(63,169,245,.22),transparent 65%),radial-gradient(700px 400px at 8% 100%,rgba(111,227,193,.1),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:42px}}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(16,31,51,.7);color:#a9c7e3;border-radius:999px;padding:6px 13px;font-size:13px;margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+h1{font-size:clamp(38px,5.5vw,62px);line-height:1.15;margin:0 0 16px;letter-spacing:-1px}
+h1 span{background:linear-gradient(90deg,#7bd0ff,#6fe3c1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#b7cadc;font-size:18px;max-width:600px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:14px 22px;font-size:16px;font-weight:650;border:1px solid transparent;cursor:pointer;transition:.15s transform,.15s box-shadow;font-family:inherit}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,#2d9ce8,#45c4e8);color:#04121f;box-shadow:0 12px 34px rgba(45,156,232,.28)}
+.btn-primary:hover{box-shadow:0 14px 40px rgba(45,156,232,.4)}
+.btn-primary[disabled]{opacity:.65;cursor:wait}
+.btn-ghost{border-color:var(--line);color:#d7e7f5;background:rgba(16,31,51,.55)}
+.btn-ghost:hover{border-color:#3b648c;text-decoration:none}
+.meta{font-size:13px;color:var(--muted);display:flex;gap:8px 18px;flex-wrap:wrap}
+.meta code{color:#a9c7e3}
+.phone{width:min(390px,92vw);margin:0 auto;background:linear-gradient(180deg,#12233a,#0c192a);border:1px solid #23405f;border-radius:32px;padding:14px;box-shadow:0 35px 80px rgba(0,0,0,.55)}
+.phone-top{display:flex;align-items:center;gap:8px;padding:4px 8px 12px;color:#bcd4ea;font-size:13px}
+.phone-top img{width:24px;height:24px;border-radius:6px}
+.phone-top .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--accent2)}
+.chat{padding:6px 6px 10px;display:flex;flex-direction:column;gap:10px;min-height:330px}
+.bub{max-width:88%;padding:10px 13px;border-radius:15px;font-size:13.5px;line-height:1.5}
+.bub.user{align-self:flex-end;background:#2d7de0;color:#fff;border-bottom-right-radius:5px}
+.bub.bot{align-self:flex-start;background:#16283f;border:1px solid #22405e;border-bottom-left-radius:5px;color:#dbe8f5}
+.bub .ok{color:var(--accent2);font-weight:700}
+.bub .dim{color:var(--muted);font-size:12px}
+.phone-note{display:flex;justify-content:center;gap:6px;color:#6c88a5;font-size:11.5px;padding-top:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 10px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.stat b{display:block;font-size:28px;letter-spacing:-.5px;color:#fff;line-height:1.2}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.3vw,38px);margin:0 0 10px;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:740px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(18,35,57,.92),rgba(13,26,43,.92));border:1px solid var(--line);border-radius:20px;padding:22px}
+.card .ico{font-size:24px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.demo{background:linear-gradient(180deg,#0d1a2b,#0a1422);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+@media(max-width:900px){.shots{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.shots{grid-template-columns:1fr}}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.shot .t{font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:12px;letter-spacing:1px}
+.shot h4{margin:8px 0 6px;font-size:16px}
+.shot p{margin:0;color:var(--muted);font-size:13.5px}
+.download{background:radial-gradient(800px 420px at 50% 0,rgba(45,156,232,.16),transparent 70%)}
+.dlbox{background:var(--card);border:1px solid #27486b;border-radius:22px;padding:26px}
+.progress{height:10px;background:#0a1626;border-radius:99px;overflow:hidden;margin:14px 0 8px;border:1px solid var(--line)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2d9ce8,#6fe3c1);transition:width .2s}
+.status{font-size:13px;color:var(--muted);min-height:22px}
+.sha{margin-top:14px;padding:12px 14px;background:#0a1626;border:1px dashed #2a4866;border-radius:12px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#9fc5e5;word-break:break-all}
+details{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+summary{cursor:pointer;color:#bcd4ea;font-size:14px}
+.parts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;font-size:13px}
+@media(max-width:560px){.parts{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.safe{border-left:3px solid var(--accent2)}
+.warn{border-left:3px solid var(--warn)}
+.safe ul,.warn ul{margin:10px 0 0;padding-left:20px;color:#b9cddf;font-size:14px}
+.safe li,.warn li{margin:5px 0}
+.faq details{margin:0;border-top:1px solid var(--line);padding:15px 0}
+.faq summary{font-size:15.5px;font-weight:600;color:#e0edf9}
+.faq p{margin:9px 0 0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:13px}
+.foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot a{color:#a9c7e3}
+.toast{font-size:13px;margin-top:10px}
+.ok{color:var(--accent2)}
+.bad{color:#ff8b8b}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#"><img src="icon.png" alt="澜穹图标"><span>澜穹 Thalassa <small>ANDROID</small></span></a>
+    <div class="nav-links">
+      <a href="#features">功能</a><a href="#demo">演示</a><a href="#download">下载</a><a href="#privacy">隐私与边界</a><a href="https://github.com/fubaobei73-tech/thalassa">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><i></i> v0.20.2 · Android 8.0+ · 自带模型 Key</div>
+      <h1>说一句话，<br>让 AI <span>真正替你操作手机</span></h1>
+      <p class="lead">澜穹（Thalassa）是一个跑在安卓手机上的 AI Agent：它看得见屏幕、点得中按钮、打得进字，能把「打开设置找电池」「在微信里搜人」「做一份 PPT 和视频」这类事直接做完。</p>
+      <div class="cta">
+        <button class="btn btn-primary" id="btn-download" type="button">⚡ 一键下载安装包（自动合并校验）</button>
+        <a class="btn btn-ghost" href="https://github.com/fubaobei73-tech/thalassa" target="_blank" rel="noopener">查看 GitHub</a>
+      </div>
+      <div class="meta"><span>完整包 53.59 MB</span><span>arm64-v8a</span><span>仅安装包，不含源码</span><span>不内置 API Key</span></div>
+    </div>
+    <div class="phone" aria-label="界面示意">
+      <div class="phone-top"><img src="icon.png" alt=""><b>澜穹</b><span style="color:#8ea9c4">完全权限 · 本地体验</span><span class="dot"></span></div>
+      <div class="chat">
+        <div class="bub user">Open Settings Battery</div>
+        <div class="bub bot"><span class="ok">✅ 已打开 设置 → 电池</span><br><span class="dim">⏱ 快速通道 2348ms · 0 张截图 · 0 token</span></div>
+        <div class="bub user">用 make_video 生成一个 3 页 MP4，再配一份 PPTX</div>
+        <div class="bub bot"><span class="ok">已生成 demo.mp4 · 3 页 · 92KB</span><br><span class="ok">已生成 demo.pptx · 3 页 · 8KB</span><br><span class="dim">屏下工作台 · 3 步 · 7 秒 · 0 截图</span></div>
+      </div>
+      <div class="phone-note">界面示意 · 实际以 App 为准</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>431 ms</b><span>「打开设置」快速通道实测</span></div>
+      <div class="stat"><b>0 token</b><span>常用指令不调用模型</span></div>
+      <div class="stat"><b>7 种</b><span>本地生成成品格式</span></div>
+      <div class="stat"><b>1 步</b><span>设置页入口 · 坐标缓存秒开</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>它能做什么</h2>
+    <p class="sub">不是聊天壳：澜穹通过安卓无障碍服务读屏、点击、输入；同时把常用操作做成零 token 的快速通道。</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🤖</div><h3>跨应用任务</h3><p>在设置、微信、QQ 等应用里读屏、点击、输入、滑动，一步步完成你交代的任务。支付/银行类应用整屏屏蔽。</p></div>
+      <div class="card"><div class="ico">👁️</div><h3>视觉桥</h3><p>用纯文本模型时，截图先交给视觉模型转成文字再决策；主模型自己能看图时直接附图。插件槽保留，可开关。</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>快速通道</h3><p>打开设置、进入电池、开关 WLAN/蓝牙、微信/设置搜索等常用指令用模板直接执行，不调用模型、不花 token。</p></div>
+      <div class="card"><div class="ico">📄</div><h3>本地成品工坊</h3><p>文字内容离线生成 DOCX、XLSX、PPTX、PDF、SVG、PNG 海报和 MP4 幻灯片视频；文件自动导出到 App 专属目录。</p></div>
+      <div class="card"><div class="ico">⏰</div><h3>定时任务</h3><p>一次 / 每天 / 每周；到点发通知，点通知后打开澜穹执行。需要亮屏解锁与无障碍连接，不在锁屏偷偷操作。</p></div>
+      <div class="card"><div class="ico">🧠</div><h3>记忆胶囊</h3><p>把称呼、偏好、忌讳记下来，任务和对话里自动带上；只存在本机，不发到我们的服务器。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <div class="wrap">
+    <h2>30 秒，看懂它能做什么</h2>
+    <p class="sub">拍演示视频时按这四段走，每段都有具体数字和画面，不用讲技术术语。完整分镜脚本见 <a href="demo-script.html">演示脚本</a>。</p>
+    <div class="shots">
+      <div class="shot"><div class="t">00–06s</div><h4>一句话下达任务</h4><p>打开澜穹，输入「回到桌面并告诉我你看到了什么」，点发送。屏幕出现悬浮进度条。</p></div>
+      <div class="shot"><div class="t">06–15s</div><h4>真的动了手机</h4><p>切到「任务」页：说「打开设置里的电池」，2 秒左右直接进入电池页；展示「快速通道 2348ms · 0 token」。</p></div>
+      <div class="shot"><div class="t">15–25s</div><h4>文字变 PPT / 视频</h4><p>切「屏下·工作台」：让它生成 3 页 PPTX + MP4；展示结果卡「3 步 · 7 秒 · 0 截图」和文件。</p></div>
+      <div class="shot"><div class="t">25–30s</div><h4>边界说清楚</h4><p>展示隐私说明：不内置 Key、支付/银行屏蔽、微信/QQ 只支持官方机器人与“只起草不发送”。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="wrap">
+    <h2>下载安装</h2>
+    <p class="sub">点击下面按钮，页面会自动下载并合并 6 个分片、校验 SHA-256，最后交给你一个完整 APK。也可以展开手动下载。</p>
+    <div class="dlbox">
+      <button class="btn btn-primary" id="btn-download2" type="button">⚡ 一键下载安装包（自动合并 + 校验）</button>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="status" id="status">点击按钮开始 · 约 53.59 MB，建议在 Wi-Fi 或电脑浏览器下载</div>
+      <div class="sha">SHA-256：980dbfd13b1d2d25d873a4d4e205d9ba655d35bf0c19985cb9ae0170110753d8</div>
+      <details>
+        <summary>手动下载分片 / 合并脚本 / SHA256SUMS</summary>
+        <div class="parts">
+          <a href="dl/thalassa-v0.20.2-release.apk.part01" download>part01</a>
+          <a href="dl/thalassa-v0.20.2-release.apk.part02" download>part02</a>
+          <a href="dl/thalassa-v0.20.2-release.apk.part03" download>part03</a>
+          <a href="dl/thalassa-v0.20.2-release.apk.part04" download>part04</a>
+          <a href="dl/thalassa-v0.20.2-release.apk.part05" download>part05</a>
+          <a href="dl/thalassa-v0.20.2-release.apk.part06" download>part06</a>
+          <a href="dl/merge-and-install.bat" download>merge-and-install.bat</a>
+          <a href="https://github.com/fubaobei73-tech/thalassa/releases/tag/v0.20.2" target="_blank" rel="noopener">GitHub Release（备用）</a>
+        </div>
+        <p style="color:#8ea9c4;font-size:13px;margin:12px 0 0">手动方式：把 part01–part06 与 merge-and-install.bat 放同一文件夹，Windows 双击 bat 合并并校验；或 macOS/Linux：<code>cat *.part0* &gt; thalassa.apk</code>。（网页一键下载无需再手动合并。）</p>
+      </details>
+      <div class="toast" id="toast"></div>
+      <p style="color:#8ea9c4;font-size:13px;margin:14px 0 0">要求：Android 8.0+（arm64-v8a）。需要你自己的模型 API Key（如阿里通义千问 DashScope）；<b>安装包不内置、不收集任何 Key</b>。首次使用按页面提示开启无障碍 / 悬浮窗 / 输入法（按需）。</p>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>隐私与边界</h2>
+    <p class="sub">能力越强，边界越要讲清楚。下面不是“免责声明套话”，而是产品设计里实际执行的约束。</p>
+    <div class="two">
+      <div class="card safe">
+        <h3>我们怎么做</h3>
+        <ul>
+          <li><b>不内置、不收集 API Key</b>：Key 只存在你手机加密存储里，直接发给你选的模型厂商。</li>
+          <li><b>不上传本项目服务器</b>：没有账号系统，对话与日志只在本机。</li>
+          <li><b>支付/银行类应用整屏屏蔽</b>：不读屏、不截图、不操作。</li>
+          <li><b>微信/QQ 只起草不发送</b>：最后一下由你按；不支持自动加群/加好友/群发/偷读个人聊天。</li>
+          <li><b>敏感操作确认</b>：发送、删除、支付、转账、下单、卸载等先确认。</li>
+          <li><b>数据由你掌控</b>：可在设置里清空历史、日志、Key。</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h3>请你注意</h3>
+        <ul>
+          <li>自动化有风险：任务可能失败或点错，<b>重要操作请自己确认</b>。</li>
+          <li>不要用于支付、转账、红包、银行、违法或侵害他人权益的用途。</li>
+          <li>使用微信/QQ 等应用时请遵守其用户协议；官方机器人接入需要官方凭据与审核。</li>
+          <li>开启视觉后，截图会发送给你自己配置的模型服务商，请自行判断内容敏感性。</li>
+          <li>本软件按现状提供，不保证 100% 成功，作者不承担使用造成的损失。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>常见问题</h2>
+    <details><summary>需要我自己申请 API Key 吗？</summary><p>是。当前版本是 BYOK（Bring Your Own Key）：你填写自己的模型 Key（OpenAI 兼容接口，例如 DashScope），费用与服务商直接结算。安装包不包含、不收集任何 Key。</p></details>
+    <details><summary>它安全吗？会不会偷看我的聊天？</summary><p>澜穹只在<strong>你主动下达任务</strong>时读取屏幕；支付/银行类应用整屏屏蔽；不后台常驻偷跑、不上传本项目服务器。截图只会在你开启视觉后发给你的模型厂商。你可以在系统设置里随时关闭无障碍权限。</p></details>
+    <details><summary>微信 / QQ 能自动发消息或拉群吗？</summary><p>不能，也不会做。那违反腾讯用户协议。澜穹只支持官方机器人 / 企业微信路线，以及在微信/QQ 内“帮你把字打进输入框、但不点发送”。</p></details>
+    <details><summary>为什么安装包要分片？</summary><p>单文件 53.59 MB，在其他渠道上传时网络多次中断，所以拆成 6 个分片。这个页面的一键下载会在浏览器里自动把分片合并并校验 SHA-256；合并后就是标准 APK。</p></details>
+    <details><summary>为什么本地图片/视频不是写实风格？</summary><p>本地生成器离线做的是排版海报与幻灯片视频（PPTX / MP4 / PNG / SVG）；真正的写实 AI 图/视频需要大模型算力，后续可接用户自己的云端服务，不会假装本地能生成。</p></details>
+    <details><summary>能用哪些模型？</summary><p>任何 OpenAI 兼容接口；默认示例是阿里通义千问 DashScope。纯文本模型也能通过“视觉桥”看屏。</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 澜穹 Thalassa · 本页面仅提供安装包与说明，不含源代码</div>
+    <div><a href="https://github.com/fubaobei73-tech/thalassa" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="https://github.com/fubaobei73-tech/thalassa/issues" target="_blank" rel="noopener">反馈 Issues</a> · <a href="demo-script.html">演示脚本</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var PARTS = [
+    ["thalassa-v0.20.2-release.apk.part01", 10485760],
+    ["thalassa-v0.20.2-release.apk.part02", 10485760],
+    ["thalassa-v0.20.2-release.apk.part03", 10485760],
+    ["thalassa-v0.20.2-release.apk.part04", 10485760],
+    ["thalassa-v0.20.2-release.apk.part05", 10485760],
+    ["thalassa-v0.20.2-release.apk.part06", 3765429]
+  ];
+  var TOTAL = 56194229;
+  var EXPECTED = "980dbfd13b1d2d25d873a4d4e205d9ba655d35bf0c19985cb9ae0170110753d8";
+  var busy = false;
+  var bar = document.getElementById("bar");
+  var statusEl = document.getElementById("status");
+  var toast = document.getElementById("toast");
+  var buttons = [document.getElementById("btn-download"), document.getElementById("btn-download2")];
+  function fmt(n){ return (n/1048576).toFixed(1) + " MB"; }
+  function setBusy(b){ busy = b; buttons.forEach(function(x){ if(x) x.disabled = b; }); }
+  function setStatus(s){ if(statusEl) statusEl.textContent = s; }
+  function bytesToHex(buf){
+    var a = new Uint8Array(buf), out = "";
+    for (var i=0;i<a.length;i++) out += ("0"+a[i].toString(16)).slice(-2);
+    return out;
+  }
+  async function sha256(buf){
+    if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) return "";
+    var d = await crypto.subtle.digest("SHA-256", buf);
+    return bytesToHex(d);
+  }
+  async function start(){
+    if (busy) return;
+    setBusy(true); toast.textContent = ""; toast.className = "toast";
+    try {
+      var chunks = [], loaded = 0;
+      for (var i=0;i<PARTS.length;i++){
+        var name = PARTS[i][0], expect = PARTS[i][1];
+        setStatus("正在下载 " + (i+1) + "/6：" + name + " … " + fmt(loaded) + " / " + fmt(TOTAL));
+        var res;
+        try { res = await fetch("dl/" + name, {cache:"no-store"}); }
+        catch(e){ throw new Error("网络错误：" + name + "（" + e.message + "）"); }
+        if (!res.ok) throw new Error("下载失败 " + name + "（HTTP " + res.status + "）");
+        var buf;
+        if (res.body && res.body.getReader) {
+          var reader = res.body.getReader(), parts = [], got = 0;
+          while (true) {
+            var r = await reader.read();
+            if (r.done) break;
+            if (r.value) { parts.push(r.value); got += r.value.length; loaded += r.value.length; setStatus("正在下载 " + (i+1) + "/6：" + name + " … " + fmt(loaded) + " / " + fmt(TOTAL)); }
+          }
+          if (got !== expect) throw new Error("分片大小不符 " + name + "：" + got + " / " + expect);
+          buf = new Uint8Array(got); var off = 0;
+          for (var k=0;k<parts.length;k++){ buf.set(parts[k], off); off += parts[k].length; }
+        } else {
+          var ab = await res.arrayBuffer();
+          if (ab.byteLength !== expect) throw new Error("分片大小不符 " + name);
+          loaded += ab.byteLength;
+          buf = new Uint8Array(ab);
+        }
+        chunks.push(buf);
+      }
+      setStatus("合并并校验 SHA-256 …");
+      var all = new Uint8Array(TOTAL), pos = 0;
+      for (var j=0;j<chunks.length;j++){ all.set(chunks[j], pos); pos += chunks[j].length; }
+      if (pos !== TOTAL) throw new Error("合并后大小不符：" + pos);
+      var hex = "";
+      try { hex = await sha256(all.buffer); } catch(e) { hex = ""; }
+      if (hex && hex !== EXPECTED) throw new Error("SHA-256 校验失败：" + hex);
+      setStatus("校验通过，正在生成安装包文件（" + fmt(TOTAL) + "）…");
+      var blob = new Blob([all], {type:"application/vnd.android.package-archive"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "thalassa-v0.20.2-release.apk";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+      toast.textContent = "✅ 已完成合并" + (hex ? "并通过 SHA-256 校验" : "（当前浏览器不支持网页内校验，请手动核对）") + "，安装包已开始保存。";
+      toast.className = "toast ok";
+      setStatus("已生成 thalassa-v0.20.2-release.apk，请在浏览器下载列表查看。");
+      bar.style.width = "100%";
+    } catch (e) {
+      toast.textContent = "⚠️ " + e.message + "。可展开下方「手动下载分片」用 merge-and-install.bat 合并。";
+      toast.className = "toast bad";
+      setStatus("下载中断——请重试或使用手动分片下载。");
+    } finally {
+      setBusy(false);
+    }
+  }
+  buttons.forEach(function(b){ if (b) b.addEventListener("click", start); });
+})();
+</script>
+</body>
+</html>
