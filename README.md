@@ -1,5 +1,7 @@
 # 澜穹 · Thalassa
 
+🌐 **落地页（一键下载、自动合并校验）**：https://fubaobei73-tech.github.io/thalassa/
+
 Android 上的 AI 手机助手：用一句自然语言，让 AI 看屏幕、点按钮、跨应用完成任务。
 
 > **本仓库只发布安装包。** 不包含源代码、构建脚本或服务端代码。
