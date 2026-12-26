@@ -120,7 +120,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="badge"><i></i> v0.20.2 · Android 8.0+ · 自带模型 Key</div>
+      <div class="badge"><i></i> v0.21.0 · Android 8.0+ · 自带模型 Key · 模型已更新到 2026-12</div>
       <h1>说一句话，<br>让 AI <span>真正替你操作手机</span></h1>
       <p class="lead">澜穹（Thalassa）是一个跑在安卓手机上的 AI Agent：它看得见屏幕、点得中按钮、打得进字，能把「打开设置找电池」「在微信里搜人」「做一份 PPT 和视频」这类事直接做完。</p>
       <div class="cta">
@@ -165,6 +165,22 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
   </div>
 </section>
 
+
+<section id="models">
+  <div class="wrap">
+    <h2>模型菜单已更新到 2026-12-20</h2>
+    <p class="sub">内置清单按各家最新官方文档核对；已下线/月底退役的旧名会自动迁移，不用手动改。也可以点模型页的「拉取在架模型」实时查询。</p>
+    <div class="card" style="line-height:2.1">
+      <p style="margin:0;color:#c3d7e9;font-size:14px">
+        <b>DeepSeek</b> V4.1-Flash-1214 · <b>千问</b> Qwen4-Max / Qwen3.8-Flash / Qwen3.7-Plus / Omni-Flash ·
+        <b>豆包</b> Seed 2.2 Turbo · <b>GLM</b> 5.4 · <b>Kimi</b> K3.1 Pro / 高速版 · <b>混元</b> Hy4 / Hy4 flash ·
+        <b>文心</b> ERNIE-5.5-Flash-Preview · <b>硅基</b> DeepSeek-V4.1-Flash / Kimi-K3.1-Pro ·
+        <b>OpenRouter</b> Claude Fable 5.2 / GPT-6.3 Astra / Gemini Helium
+      </p>
+    </div>
+  </div>
+</section>
+
 <section id="demo" class="demo">
   <div class="wrap">
     <h2>30 秒，看懂它能做什么</h2>
@@ -186,18 +202,18 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
       <button class="btn btn-primary" id="btn-download2" type="button">⚡ 一键下载安装包（自动合并 + 校验）</button>
       <div class="progress"><i id="bar"></i></div>
       <div class="status" id="status">点击按钮开始 · 约 53.59 MB，建议在 Wi-Fi 或电脑浏览器下载</div>
-      <div class="sha">SHA-256：980dbfd13b1d2d25d873a4d4e205d9ba655d35bf0c19985cb9ae0170110753d8</div>
+      <div class="sha">SHA-256：3b5ac362e4c43cae2744ee72f19d653b972fc90931500f9607dc17fab5ce90fc</div>
       <details>
         <summary>手动下载分片 / 合并脚本 / SHA256SUMS</summary>
         <div class="parts">
-          <a href="dl/thalassa-v0.20.2-release.apk.part01" download>part01</a>
-          <a href="dl/thalassa-v0.20.2-release.apk.part02" download>part02</a>
-          <a href="dl/thalassa-v0.20.2-release.apk.part03" download>part03</a>
-          <a href="dl/thalassa-v0.20.2-release.apk.part04" download>part04</a>
-          <a href="dl/thalassa-v0.20.2-release.apk.part05" download>part05</a>
-          <a href="dl/thalassa-v0.20.2-release.apk.part06" download>part06</a>
+          <a href="dl/thalassa-v0.21.0-release.apk.part01" download>part01</a>
+          <a href="dl/thalassa-v0.21.0-release.apk.part02" download>part02</a>
+          <a href="dl/thalassa-v0.21.0-release.apk.part03" download>part03</a>
+          <a href="dl/thalassa-v0.21.0-release.apk.part04" download>part04</a>
+          <a href="dl/thalassa-v0.21.0-release.apk.part05" download>part05</a>
+          <a href="dl/thalassa-v0.21.0-release.apk.part06" download>part06</a>
           <a href="dl/merge-and-install.bat" download>merge-and-install.bat</a>
-          <a href="https://github.com/fubaobei73-tech/thalassa/releases/tag/v0.20.2" target="_blank" rel="noopener">GitHub Release（备用）</a>
+          <a href="https://github.com/fubaobei73-tech/thalassa/releases/tag/v0.21.0" target="_blank" rel="noopener">GitHub Release（备用）</a>
         </div>
         <p style="color:#8ea9c4;font-size:13px;margin:12px 0 0">手动方式：把 part01–part06 与 merge-and-install.bat 放同一文件夹，Windows 双击 bat 合并并校验；或 macOS/Linux：<code>cat *.part0* &gt; thalassa.apk</code>。（网页一键下载无需再手动合并。）</p>
       </details>
@@ -259,15 +275,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 <script>
 (function(){
   var PARTS = [
-    ["thalassa-v0.20.2-release.apk.part01", 10485760],
-    ["thalassa-v0.20.2-release.apk.part02", 10485760],
-    ["thalassa-v0.20.2-release.apk.part03", 10485760],
-    ["thalassa-v0.20.2-release.apk.part04", 10485760],
-    ["thalassa-v0.20.2-release.apk.part05", 10485760],
-    ["thalassa-v0.20.2-release.apk.part06", 3765429]
+    ["thalassa-v0.21.0-release.apk.part01", 10485760],
+    ["thalassa-v0.21.0-release.apk.part02", 10485760],
+    ["thalassa-v0.21.0-release.apk.part03", 10485760],
+    ["thalassa-v0.21.0-release.apk.part04", 10485760],
+    ["thalassa-v0.21.0-release.apk.part05", 10485760],
+    ["thalassa-v0.21.0-release.apk.part06", 3765429]
   ];
   var TOTAL = 56194229;
-  var EXPECTED = "980dbfd13b1d2d25d873a4d4e205d9ba655d35bf0c19985cb9ae0170110753d8";
+  var EXPECTED = "3b5ac362e4c43cae2744ee72f19d653b972fc90931500f9607dc17fab5ce90fc";
   var busy = false;
   var bar = document.getElementById("bar");
   var statusEl = document.getElementById("status");
@@ -328,12 +344,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
       var blob = new Blob([all], {type:"application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "thalassa-v0.20.2-release.apk";
+      a.href = url; a.download = "thalassa-v0.21.0-release.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
       toast.textContent = "✅ 已完成合并" + (hex ? "并通过 SHA-256 校验" : "（当前浏览器不支持网页内校验，请手动核对）") + "，安装包已开始保存。";
       toast.className = "toast ok";
-      setStatus("已生成 thalassa-v0.20.2-release.apk，请在浏览器下载列表查看。");
+      setStatus("已生成 thalassa-v0.21.0-release.apk，请在浏览器下载列表查看。");
       bar.style.width = "100%";
     } catch (e) {
       toast.textContent = "⚠️ " + e.message + "。可展开下方「手动下载分片」用 merge-and-install.bat 合并。";
