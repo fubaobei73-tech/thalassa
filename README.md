@@ -6,16 +6,16 @@ Android 上的 AI 手机助手：用一句自然语言，让 AI 看屏幕、点�
 
 > **本仓库只发布安装包。** 不包含源代码、构建脚本或服务端代码。
 
-## 下载安装（v0.20.2）
+## 下载安装（v0.21.0）
 
 因为当前网络上传 56MB 单文件受限，APK 以 **6 个分片**放在 [Releases](../../releases/latest)：
 
 1. 下载 `part01` ~ `part06`、`merge-and-install.bat`、`SHA256SUMS.txt` 到同一文件夹；
-2. Windows 双击 **`merge-and-install.bat`** → 自动合并成 `thalassa-v0.20.2-release.apk` 并校验；
-3. 核对 SHA-256：`980dbfd13b1d2d25d873a4d4e205d9ba655d35bf0c19985cb9ae0170110753d8`
+2. Windows 双击 **`merge-and-install.bat`** → 自动合并成 `thalassa-v0.21.0-release.apk` 并校验；
+3. 核对 SHA-256：`3b5ac362e4c43cae2744ee72f19d653b972fc90931500f9607dc17fab5ce90fc`
 4. 传到手机安装（Android 8.0+ / arm64-v8a，53.59MB）。
 
-macOS / Linux：`cat thalassa-v0.20.2-release.apk.part0* > thalassa-v0.20.2-release.apk`
+macOS / Linux：`cat thalassa-v0.21.0-release.apk.part0* > thalassa-v0.21.0-release.apk`
 
 ## 能做什么
 
@@ -23,6 +23,7 @@ macOS / Linux：`cat thalassa-v0.20.2-release.apk.part0* > thalassa-v0.20.2-rele
 - 视觉桥：纯文本模型也能看屏（截图先转文字）；主模型能看图时直接附图；
 - 快速通道：打开设置、进入电池、开关 WLAN/蓝牙、微信/设置搜索等，0 token；
 - 本地成品：DOCX、XLSX、PPTX、PDF、SVG、PNG 海报、MP4 幻灯片视频；
+- **模型菜单已更新到 2026-12**：Qwen4-Max、GLM-5.4、Kimi K3.1 Pro 高速版、Seed 2.2 Turbo、Hy4 / Hy4 flash、ERNIE-5.5-Flash-Preview、GPT-6.3 Astra、Gemini Helium、Claude Fable 5.2 等（10 家厂商 + 自定义端点）；
 - 定时任务、记忆胶囊、对话 / 听记 / 工作台 / 远程入口。
 
 ## 需要什么
